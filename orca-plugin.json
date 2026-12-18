@@ -1,0 +1,105 @@
+{
+  "manifestVersion": 2,
+  "id": "tapd-workitems",
+  "name": "TAPD",
+  "version": "0.1.0",
+  "description": "在 Orca 侧边栏接入 TAPD 缺陷、需求与任务，支持详情评论预览、状态栏待办计数及一键创建 Worktree 启动 Agent。",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tapd-workitems",
+        "title": "TAPD",
+        "icon": "bug",
+        "entry": "src/panel.html",
+        "whenHidden": "keep"
+      }
+    ],
+    "commands": [
+      {
+        "id": "tapd.refresh",
+        "title": "TAPD: 刷新工作项与待办计数",
+        "when": "global"
+      },
+      {
+        "id": "tapd.toggleSidebar",
+        "title": "TAPD: 切换右侧面板栏",
+        "when": "global",
+        "action": "sidebar.right.toggle"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "tapd-pending",
+        "icon": "bug",
+        "text": "TAPD",
+        "tone": "neutral",
+        "tooltip": "TAPD 待处理工作项（点击刷新）",
+        "command": "tapd.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "workspaceIds",
+        "title": "TAPD 项目 ID 列表",
+        "description": "逗号分隔的多个 TAPD workspace_id（如 10000001,10000002）。留空时优先回退环境变量 TAPD_WORKSPACE_IDS / TAPD_WORKSPACE_ID，否则自动获取当前账号可访问的项目。",
+        "type": "string",
+        "default": "",
+        "placeholder": "10000001,10000002"
+      },
+      {
+        "key": "apiEndpoint",
+        "title": "TAPD OpenAPI 地址",
+        "description": "TAPD OpenAPI 基础地址，默认为 https://api.tapd.cn；若未自定义且设置了环境变量 TAPD_API_ENDPOINT，则优先使用环境变量。",
+        "type": "string",
+        "default": "https://api.tapd.cn",
+        "placeholder": "https://api.tapd.cn"
+      },
+      {
+        "key": "currentUser",
+        "title": "当前处理人覆盖值",
+        "description": "留空时自动通过 GET /users/info 识别当前账号；如需覆盖（如指定英文 nick 或中文名），可在此填写。",
+        "type": "string",
+        "default": "",
+        "placeholder": "例如 Alice.Chen"
+      },
+      {
+        "key": "pollIntervalSec",
+        "title": "自动刷新间隔（秒）",
+        "description": "后台定期拉取工作项并更新状态栏计数的间隔秒数，设为 0 表示仅手动刷新。",
+        "type": "integer",
+        "default": 300,
+        "minimum": 0,
+        "maximum": 3600
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    },
+    {
+      "kind": "agent:launch"
+    }
+  ]
+}

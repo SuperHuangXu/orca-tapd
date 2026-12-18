@@ -1,0 +1,1155 @@
+/* ==========================================================================
+ * Orca TAPD Panel — Tone UI (TN-BRAND-111 v1.2) Narrow-Sidebar Stylesheet
+ * - 90% Radix Sand ground (--tone-bg / --tone-bg-surface / --tone-bg-subtle)
+ * - 9% Pure Ink typography & controls (--tone-ink / --tone-primary)
+ * - 1% Functional Accent & restrained semantic badges (--tone-accent)
+ * - Hard >= 12px floor, 400 / 500 / 600 weights only, zero nested borders
+ * - Transitions <= 250ms, explicit properties only, 0ms reduced-motion
+ * ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+  font-family: var(--tone-font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 覆盖 Tone 默认 15px 基准到紧凑侧边栏 13px，保持硬性 >= 12px 下限 */
+.tapd-shell {
+  --tone-ui-font-size: 13px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+
+.tapd-boot {
+  padding: 24px 16px;
+  font-size: 13px;
+  color: var(--tone-ink-muted);
+}
+
+.tapd-mono {
+  font-family: var(--tone-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+ * 吸顶顶栏（使用 Tone Glass Bar 原语：仅用于吸顶导航条）
+ * ========================================================================== */
+
+.tapd-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--tone-z-header);
+  padding: 10px 12px 9px;
+  background: var(--tone-glass-bar-bg);
+  backdrop-filter: blur(var(--tone-glass-bar-blur)) saturate(var(--tone-glass-bar-saturate));
+  -webkit-backdrop-filter: blur(var(--tone-glass-bar-blur)) saturate(var(--tone-glass-bar-saturate));
+  border-bottom: 1px solid var(--tone-border);
+}
+
+.tapd-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tapd-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tapd-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tone-tracking-heading);
+  color: var(--tone-ink);
+  line-height: 1.2;
+}
+
+.tapd-pending-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--tone-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: var(--tone-bg-subtle);
+  color: var(--tone-ink-secondary);
+  border: 1px solid var(--tone-border);
+}
+
+.tapd-pending-pill[data-tone="warning"] {
+  background: var(--tone-warning-soft);
+  color: var(--tone-warning-ink);
+  border-color: var(--tone-warning-border);
+}
+
+.tapd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tapd-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tone-ink-muted);
+  min-height: 18px;
+}
+
+.tapd-header-account {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tapd-header-sync {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-ink-faint);
+}
+
+/* ==========================================================================
+ * 图标与按钮控件
+ * ========================================================================== */
+
+.tapd-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.tapd-icon-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.tapd-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--tone-radius-sm);
+  background: transparent;
+  color: var(--tone-ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--tone-dur-micro) var(--tone-ease-out),
+    color var(--tone-dur-micro) var(--tone-ease-out),
+    border-color var(--tone-dur-micro) var(--tone-ease-out);
+}
+
+.tapd-icon-btn:hover:not(:disabled) {
+  background: var(--tone-bg-hover);
+  color: var(--tone-ink);
+}
+
+.tapd-icon-btn[aria-pressed="true"] {
+  background: var(--tone-bg-selected);
+  color: var(--tone-ink);
+  border-color: var(--tone-border);
+}
+
+.tapd-icon-btn:disabled {
+  opacity: var(--tone-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.tapd-icon-btn:focus-visible,
+.tapd-btn:focus-visible,
+.tapd-seg-btn:focus-visible,
+.tapd-item-row:focus-visible,
+.tapd-collapse-trigger:focus-visible,
+.tapd-input:focus-visible,
+.tapd-select:focus-visible,
+.tapd-textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--tone-shadow-input-focus);
+}
+
+.tapd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--tone-radius-sm);
+  border: 1px solid var(--tone-border);
+  background: var(--tone-bg-surface);
+  color: var(--tone-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--tone-dur-micro) var(--tone-ease-out),
+    border-color var(--tone-dur-micro) var(--tone-ease-out),
+    color var(--tone-dur-micro) var(--tone-ease-out),
+    transform var(--tone-dur-instant) var(--tone-ease-out);
+}
+
+.tapd-btn:hover:not(:disabled) {
+  background: var(--tone-bg-hover);
+  border-color: var(--tone-border-strong);
+}
+
+.tapd-btn:active:not(:disabled) {
+  transform: scale(var(--tone-press-scale));
+}
+
+.tapd-btn:disabled {
+  opacity: var(--tone-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.tapd-btn-sm {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.tapd-btn-primary {
+  background: var(--tone-primary);
+  color: var(--tone-ink-on-primary);
+  border-color: var(--tone-primary);
+}
+
+.tapd-btn-primary:hover:not(:disabled) {
+  background: var(--tone-primary-hover);
+  border-color: var(--tone-primary-hover);
+  color: var(--tone-ink-on-primary);
+}
+
+.tapd-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tone-ink-secondary);
+}
+
+.tapd-btn-ghost:hover:not(:disabled) {
+  background: var(--tone-bg-hover);
+  border-color: transparent;
+  color: var(--tone-ink);
+}
+
+.tapd-btn-danger {
+  background: transparent;
+  border-color: var(--tone-danger-border);
+  color: var(--tone-danger-ink);
+}
+
+.tapd-btn-danger:hover:not(:disabled) {
+  background: var(--tone-danger-soft);
+  border-color: var(--tone-danger);
+  color: var(--tone-danger-ink);
+}
+
+.tapd-btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+ * 主内容容器与状态横幅
+ * ========================================================================== */
+
+.tapd-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 20px;
+}
+
+.tapd-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--tone-radius-md);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  background: var(--tone-bg-subtle);
+  color: var(--tone-ink-secondary);
+  border: 1px solid var(--tone-border);
+}
+
+.tapd-banner[data-tone="danger"] {
+  background: var(--tone-danger-soft);
+  color: var(--tone-danger-ink);
+  border-color: var(--tone-danger-border);
+}
+
+.tapd-banner[data-tone="success"] {
+  background: var(--tone-success-soft);
+  color: var(--tone-success-ink);
+  border-color: var(--tone-success-border);
+}
+
+.tapd-banner[data-tone="warning"] {
+  background: var(--tone-warning-soft);
+  color: var(--tone-warning-ink);
+  border-color: var(--tone-warning-border);
+}
+
+.tapd-banner-text {
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+ * 表面区块（零嵌套边框：单层 surface + 细边框）
+ * ========================================================================== */
+
+.tapd-surface {
+  background: var(--tone-bg-surface);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--tone-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tapd-surface-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tapd-surface-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+
+.tapd-surface-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tone-ink-muted);
+}
+
+/* ==========================================================================
+ * 表单字段与输入控件
+ * ========================================================================== */
+
+.tapd-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tapd-field-label {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone-ink-secondary);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.tapd-field-req {
+  color: var(--tone-danger-ink);
+  margin-left: 2px;
+}
+
+.tapd-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tapd-input,
+.tapd-select,
+.tapd-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tone-ink);
+  background: var(--tone-bg-input);
+  border: 1px solid var(--tone-border-strong);
+  border-radius: var(--tone-radius-sm);
+  transition:
+    border-color var(--tone-dur-micro) var(--tone-ease-out),
+    box-shadow var(--tone-dur-micro) var(--tone-ease-out),
+    background-color var(--tone-dur-micro) var(--tone-ease-out);
+}
+
+.tapd-input,
+.tapd-select {
+  height: 32px;
+  padding: 0 9px;
+}
+
+.tapd-select {
+  cursor: pointer;
+}
+
+.tapd-textarea {
+  padding: 7px 9px;
+  resize: vertical;
+  min-height: 58px;
+  line-height: 1.45;
+}
+
+.tapd-input::placeholder,
+.tapd-textarea::placeholder {
+  color: var(--tone-ink-faint);
+}
+
+.tapd-input:hover:not(:disabled),
+.tapd-select:hover:not(:disabled),
+.tapd-textarea:hover:not(:disabled) {
+  border-color: var(--tone-border-hover);
+}
+
+.tapd-input:focus,
+.tapd-select:focus,
+.tapd-textarea:focus {
+  outline: none;
+  border-color: var(--tone-accent);
+  box-shadow: var(--tone-shadow-input-focus);
+}
+
+.tapd-input:disabled,
+.tapd-select:disabled,
+.tapd-textarea:disabled {
+  background: var(--tone-bg-disabled);
+  color: var(--tone-ink-muted);
+  cursor: not-allowed;
+}
+
+.tapd-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+ * 搜索框与分段控制器
+ * ========================================================================== */
+
+.tapd-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapd-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tapd-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--tone-ink-faint);
+  pointer-events: none;
+}
+
+.tapd-search-input {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.tapd-search-clear {
+  position: absolute;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+}
+
+.tapd-segmented {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--tone-radius-md);
+  background: var(--tone-bg-subtle);
+}
+
+.tapd-segmented-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tapd-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tone-ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--tone-dur-micro) var(--tone-ease-out),
+    color var(--tone-dur-micro) var(--tone-ease-out),
+    border-color var(--tone-dur-micro) var(--tone-ease-out);
+}
+
+.tapd-seg-btn:hover:not([aria-selected="true"]) {
+  color: var(--tone-ink);
+  background: var(--tone-bg-hover);
+}
+
+.tapd-seg-btn[aria-selected="true"] {
+  background: var(--tone-bg-surface);
+  color: var(--tone-ink);
+  border-color: var(--tone-border);
+  box-shadow: var(--tone-shadow-xs);
+}
+
+.tapd-seg-count {
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-ink-faint);
+}
+
+.tapd-seg-btn[aria-selected="true"] .tapd-seg-count {
+  color: var(--tone-ink-secondary);
+}
+
+/* 可折叠区（更多筛选 / 详细描述 / 评论） */
+.tapd-collapsible {
+  display: flex;
+  flex-direction: column;
+}
+
+.tapd-collapse-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--tone-ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--tone-dur-micro) var(--tone-ease-out);
+}
+
+.tapd-collapse-trigger:hover {
+  color: var(--tone-ink);
+}
+
+.tapd-collapse-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tapd-chevron {
+  transition: transform var(--tone-dur-control) var(--tone-ease-out);
+}
+
+.tapd-collapse-trigger[aria-expanded="true"] .tapd-chevron {
+  transform: rotate(90deg);
+}
+
+.tapd-collapse-body {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapd-filter-panel {
+  padding: 10px;
+  border-radius: var(--tone-radius-md);
+  background: var(--tone-bg-subtle);
+}
+
+.tapd-count-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--tone-radius-pill);
+  background: var(--tone-primary);
+  color: var(--tone-ink-on-primary);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+ * 高扫读线性工作项列表（单层分隔线，无嵌套卡片边框）
+ * ========================================================================== */
+
+.tapd-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--tone-border);
+}
+
+.tapd-item-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-bottom: 1px solid var(--tone-border-subtle);
+  background: transparent;
+  color: var(--tone-ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--tone-dur-micro) var(--tone-ease-out),
+    border-color var(--tone-dur-micro) var(--tone-ease-out);
+}
+
+.tapd-item-row:hover {
+  background: var(--tone-bg-hover);
+}
+
+.tapd-item-row[aria-current="true"] {
+  background: var(--tone-bg-selected);
+}
+
+.tapd-item-row[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--tone-accent);
+}
+
+.tapd-item-kind {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--tone-ink-muted);
+}
+
+.tapd-item-kind[data-kind="bug"] {
+  color: var(--tone-danger-ink);
+}
+
+.tapd-item-kind[data-kind="story"] {
+  color: var(--tone-ink);
+}
+
+.tapd-item-kind[data-kind="task"] {
+  color: var(--tone-ink-muted);
+}
+
+.tapd-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tapd-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tapd-item-id {
+  flex-shrink: 0;
+  font-family: var(--tone-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-ink-faint);
+}
+
+.tapd-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--tone-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.tapd-item-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tone-ink-muted);
+  line-height: 1.3;
+}
+
+.tapd-meta-sep {
+  color: var(--tone-ink-faint);
+}
+
+.tapd-meta-truncate {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 克制语义徽标（90/9/1：默认中性 Sand 表面 + 细边框，仅高优/新 Bug 用 1% 语义色，已关闭低对比中性灰） */
+.tapd-badge,
+.tapd-badge.tone-badge,
+.tapd-badge.tone-badge[data-tone] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--tone-border);
+  border-radius: var(--tone-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background-color: var(--tone-bg-subtle);
+  color: var(--tone-ink-secondary);
+}
+
+.tapd-badge.tone-badge[data-tone="muted"],
+.tapd-badge[data-tone="muted"] {
+  background-color: transparent;
+  color: var(--tone-ink-faint);
+  border-color: var(--tone-border-subtle);
+}
+
+.tapd-badge.tone-badge[data-tone="accent"],
+.tapd-badge[data-tone="accent"] {
+  background-color: var(--tone-bg-subtle);
+  color: var(--tone-ink);
+  border-color: var(--tone-border-strong);
+}
+
+.tapd-badge.tone-badge[data-tone="success"],
+.tapd-badge[data-tone="success"] {
+  background-color: var(--tone-success-soft);
+  color: var(--tone-success-ink);
+  border-color: var(--tone-success-border);
+}
+
+.tapd-badge.tone-badge[data-tone="warning"],
+.tapd-badge[data-tone="warning"] {
+  background-color: var(--tone-warning-soft);
+  color: var(--tone-warning-ink);
+  border-color: var(--tone-warning-border);
+}
+
+.tapd-badge.tone-badge[data-tone="danger"],
+.tapd-badge[data-tone="danger"] {
+  background-color: var(--tone-danger-soft);
+  color: var(--tone-danger-ink);
+  border-color: var(--tone-danger-border);
+}
+
+.tapd-list-more {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+ * 详情视图（平滑切入）
+ * ========================================================================== */
+
+.tapd-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: tapd-view-enter var(--tone-dur-surface) var(--tone-ease-out);
+}
+
+@keyframes tapd-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tapd-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tone-border);
+}
+
+.tapd-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tapd-copy-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone-success-ink);
+  padding: 0 2px;
+}
+
+.tapd-detail-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapd-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tapd-detail-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tone-ink);
+  word-break: break-word;
+}
+
+.tapd-detail-sub {
+  font-size: 12px;
+  color: var(--tone-ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tapd-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--tone-border-subtle);
+}
+
+.tapd-kv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tapd-kv-item-wide {
+  grid-column: 1 / -1;
+}
+
+.tapd-kv-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tone-ink-faint);
+}
+
+.tapd-kv-value {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone-ink-secondary);
+  word-break: break-word;
+}
+
+/* ==========================================================================
+ * 描述与评论区块（表面明度分层，无嵌套双边框）
+ * ========================================================================== */
+
+.tapd-section {
+  border-top: 1px solid var(--tone-border);
+  padding-top: 8px;
+}
+
+.tapd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tapd-section-head .tapd-collapse-trigger {
+  width: auto;
+  flex: 1;
+}
+
+.tapd-md {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--tone-ink-secondary);
+  word-break: break-word;
+}
+
+.tapd-md strong {
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+
+.tapd-md .md-p {
+  margin: 0 0 8px;
+}
+
+.tapd-md .md-p:last-child {
+  margin-bottom: 0;
+}
+
+.tapd-md .md-h {
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: var(--tone-ink);
+  line-height: 1.35;
+}
+
+.tapd-md .md-h-1 {
+  font-size: 15px;
+}
+
+.tapd-md .md-h-2 {
+  font-size: 14px;
+}
+
+.tapd-md .md-h-3,
+.tapd-md .md-h-4 {
+  font-size: 13px;
+}
+
+.tapd-md .md-list {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
+.tapd-md .md-list li {
+  margin-bottom: 3px;
+}
+
+.tapd-md .md-quote {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--tone-border-strong);
+  background: var(--tone-bg-subtle);
+  color: var(--tone-ink-muted);
+  border-radius: 0 var(--tone-radius-sm) var(--tone-radius-sm) 0;
+}
+
+.tapd-md code {
+  font-family: var(--tone-font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tone-bg-subtle);
+  color: var(--tone-ink);
+}
+
+.tapd-md .md-pre {
+  margin: 6px 0;
+  padding: 9px 10px;
+  border-radius: var(--tone-radius-sm);
+  background: var(--tone-bg-subtle);
+  overflow-x: auto;
+}
+
+.tapd-md .md-pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.tapd-md .md-link {
+  color: var(--tone-info-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tapd-md .md-link:hover {
+  color: var(--tone-ink);
+}
+
+.tapd-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tapd-comment-item {
+  padding: 9px 10px;
+  border-radius: var(--tone-radius-sm);
+  background: var(--tone-bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tapd-comment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.tapd-comment-author {
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+
+.tapd-comment-time {
+  color: var(--tone-ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.tapd-comment-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone-ink-muted);
+}
+
+/* ==========================================================================
+ * 空态与加载指示器
+ * ========================================================================== */
+
+.tapd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 16px;
+  color: var(--tone-ink-muted);
+}
+
+.tapd-empty-icon {
+  color: var(--tone-ink-faint);
+  margin-bottom: 2px;
+}
+
+.tapd-empty-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+
+.tapd-empty-note {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tone-ink-muted);
+  max-width: 260px;
+}
+
+.tapd-inline-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--tone-ink-muted);
+  padding: 2px 0;
+}
+
+.tapd-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--tone-border-strong);
+  border-top-color: var(--tone-ink);
+  animation: tapd-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes tapd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+ * 减少动效偏好（真实 0ms 响应）
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
