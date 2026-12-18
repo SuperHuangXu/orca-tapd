@@ -2,8 +2,27 @@
   "manifestVersion": 2,
   "id": "tapd-workitems",
   "name": "TAPD",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "在 Orca 侧边栏接入 TAPD 缺陷、需求与任务，支持详情评论预览、状态栏待办计数及一键创建 Worktree 启动 Agent。",
+  "repository": "https://github.com/SuperHuangXu/orca-tapd",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Orca TAPD 侧边栏聚合列表与工作项详情面板（暗色主题）"
+  },
+  "screenshots": [
+    {
+      "path": "assets/cover.png",
+      "alt": "Orca TAPD 侧边栏聚合列表与工作项详情面板（暗色主题）",
+      "caption": "工作项聚合筛选与详情、一键创建 Worktree 启动 Agent（暗色）",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshot-light.png",
+      "alt": "Orca TAPD 侧边栏聚合列表与工作项详情面板（浅色主题）",
+      "caption": "工作项聚合筛选与详情、一键创建 Worktree 启动 Agent（浅色）",
+      "theme": "light"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.291"
   },

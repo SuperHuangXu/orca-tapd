@@ -1,6 +1,6 @@
 {
   "name": "orca-tapd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "原生 Orca TAPD 侧边栏插件，支持缺陷、需求与任务的聚合预览及一键 Worktree / Agent 研发闭环。",
